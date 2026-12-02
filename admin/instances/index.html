@@ -94,7 +94,7 @@ Without instances installed you can't make use of the system.</p>
 <p>To add instances, open a module from the landing page, then select
 <strong>Administration &gt;&gt; Instances</strong>:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/sqlpro/administration/instances/open-page.png" data-desc-position="bottom"><img alt="" src="../../img/sqlpro/administration/instances/open-page.png"></a></p>
-<p>Next, choose the <strong>Add Instance</strong> button in the top right corner:</p>
+<p>Next, choose the instance type that you'd like to add:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/sqlpro/administration/instances/add-instance-button.png" data-desc-position="bottom"><img alt="" src="../../img/sqlpro/administration/instances/add-instance-button.png"></a></p>
 <p>Next, fill in the instance details and click <strong>Save</strong>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/sqlpro/administration/instances/fill-instance-details.png" data-desc-position="bottom"><img alt="" src="../../img/sqlpro/administration/instances/fill-instance-details.png"></a></p>
@@ -111,6 +111,16 @@ Without instances installed you can't make use of the system.</p>
 <p>The other Microsoft SQL Server fields are <strong>Host Name (\instance name)</strong>,
 <strong>Friendly Name</strong>, <strong>SQL Port</strong>, <strong>Database Name</strong>, and optional <strong>Server
 Activity Audit</strong>.</p>
+<p><strong>Database Name</strong> is a dropdown. It stays disabled, showing the current or
+default name, until <strong>Test Connection</strong> succeeds. A successful test loads the
+databases on that instance. SQLPro then selects the default when it is in the
+list (<code>master</code> for Microsoft SQL Server, Azure SQL, Azure SQL Managed Instance,
+and Fabric; <code>mysql</code> for MySQL; <code>postgres</code> for PostgreSQL). Otherwise it selects
+the first database returned. Changing the host, port, authentication type,
+username, or password clears that list and disables the dropdown until you test
+again. <strong>Test Connection</strong> does not require a database to be chosen; it uses the
+default database for the instance type.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/sqlpro/administration/instances/database-name-dropdown.png" data-desc-position="bottom"><img alt="" src="../../img/sqlpro/administration/instances/database-name-dropdown.png"></a></p>
 <p>Connections to Microsoft SQL Server use encryption. SQLPro trusts the server
 certificate, so an instance certificate does not have to be issued by a public
 authority. In SQL Server monitoring (<code>sys.dm_exec_sessions.program_name</code>) those

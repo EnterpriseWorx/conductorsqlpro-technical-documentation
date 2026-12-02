@@ -89,29 +89,29 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
     
 
     <h1 id="introduction">Introduction</h1>
-<p>A <strong>Sync Configuration</strong> connects a source host, target host, schedule, table
-list, and databases into a runnable sync job.</p>
+<p>A <strong>Sync Configuration</strong> connects a source host, target host, schedule, queue,
+table list, and databases into a runnable sync job.</p>
 <p>To get started, open <strong>SQLSync</strong> from the landing page, then select <strong>Data Sync
 Sync Configuration</strong>:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/sync-configuration-list/open-page.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/sync-configuration-list/open-page.png"></a></p>
 <h2 id="sync-configuration-list">Sync Configuration list</h2>
-<p>The list shows existing configurations and whether each is active.</p>
-<!-- Screenshot: Sync Configuration list with rows -->
-
+<p>The list shows each configuration's hosts, schedule, table list, <strong>Queue</strong>,
+source and target databases, and whether it is active.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/sync-configuration-list/list.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/sync-configuration-list/list.png"></a></p>
 <p>Use <strong>Add Configuration</strong> to create a configuration and <strong>Refresh</strong> to reload
 the list.</p>
 <h2 id="create-a-sync-configuration">Create a sync configuration</h2>
-<p>Structural settings are set when you create the configuration. When you edit
-later, hosts, databases, schedule, table list, and naming formats are visible
-but read-only. You can still change the name and active flag.</p>
-<!-- Screenshot: Create Sync Configuration dialog with all fields -->
-
+<p>Hosts, databases, table list, and naming formats are set when you create the
+configuration and stay read-only afterwards. Name, active flag, schedule, and
+queue can still be changed. See
+<a href="#edit-a-sync-configuration">Edit a sync configuration</a> for the queue-change
+rules.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/sync-configuration-list/create-dialog.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/sync-configuration-list/create-dialog.png"></a></p>
 <p>Fields:</p>
 <ul>
 <li><strong>Configuration Name</strong> - optional. If left blank, SQLPro generates a name from
   the source host, table list, target host, and databases.</li>
+<li><strong>Is Active</strong> - whether the configuration participates in sync schedules.</li>
 <li><strong>Source Host</strong> - required active source host. A MySQL source is rejected
   unless every table in the chosen table list is
   <a href="../table-list-configuration/#destructive-load">Destructive Load</a>. MySQL
@@ -119,11 +119,15 @@ but read-only. You can still change the name and active flag.</p>
 <li><strong>Target Host</strong> - required active target host.</li>
 <li><strong>Schedule</strong> - required active schedule.</li>
 <li><strong>Table List</strong> - required active table list.</li>
-<li><strong>Source Database Name</strong> - required. Loaded after you select the source host.</li>
-<li><strong>Target Database Name</strong> - required. Loaded after you select the target host.</li>
+<li><strong>Queue</strong> - required active processing queue. This is the queue the
+  configuration's tables use. It is not stored on the table list.</li>
+<li><strong>Source Database Name</strong> - required. Loaded after you select the source host.
+  If that instance's <strong>Database Name</strong> is in the list, it is selected for you.
+  Matching ignores case.</li>
+<li><strong>Target Database Name</strong> - required. Loaded after you select the target host,
+  with the same default-database selection as the source.</li>
 <li><strong>Target Schema Name Format</strong> - required. Default <code>{SchemaName}</code>.</li>
 <li><strong>Target Table Name Format</strong> - required. Default <code>{TableName}</code>.</li>
-<li><strong>Is Active</strong> - whether the configuration participates in sync schedules.</li>
 </ul>
 <p>Supported naming placeholders:</p>
 <ul>
@@ -172,8 +176,9 @@ easy to see where the data came from by looking at the schema name alone.</p>
 <p>Select <strong>Save</strong> to create the configuration, or <strong>Cancel</strong> to discard it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>After creation you cannot change hosts, databases, schedule, table list, or
-naming formats. Create a new configuration if those need to change.</p>
+<p>After creation you cannot change hosts, databases, table list, or naming
+formats. Create a new configuration if those need to change. Schedule and
+queue can still be changed. See below for the queue rules.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -186,13 +191,28 @@ into an error state.</p>
 <ul>
 <li><strong>Configuration Name</strong></li>
 <li><strong>Is Active</strong></li>
+<li><strong>Schedule</strong> - any active schedule. The minutes-behind threshold follows the
+  schedule you select. This can be changed while the configuration is active.</li>
+<li><strong>Queue</strong> - any active queue, subject to the rules below.</li>
 </ul>
-<p>The remaining fields (hosts, databases, schedule, table list, and naming
-formats) are shown read-only so you can confirm the configuration. <strong>Preview</strong>
-still lists the resolved target names.</p>
-<!-- Screenshot: Edit Sync Configuration dialog with read-only structural fields -->
-
+<p>Hosts, databases, table list, and naming formats are shown read-only so you can
+confirm the configuration. <strong>Preview</strong> still lists the resolved target names.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/sync-configuration-list/edit-name-dialog.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/sync-configuration-list/edit-name-dialog.png"></a></p>
+<h3 id="change-the-queue">Change the queue</h3>
+<p>Changing the queue does not move messages that are already queued. SQLPro allows
+the change only when all of the following are true:</p>
+<ol>
+<li><strong>Is Active</strong> is off. Deactivate the configuration and save before you change
+   the queue.</li>
+<li>No table on the configuration is in status <strong>I</strong> (initial sync), <strong>Q</strong>
+   (resync enqueued), <strong>M</strong> (partial resync enqueued), or <strong>E</strong> (disable
+   enqueued).</li>
+<li>The old source delta queue, source resync queue, target delta queue, and
+   target resync queue have no pending or processing messages. If other
+   configurations share those queues, those queues must drain completely.</li>
+</ol>
+<p>The new queue must be active. After a successful save, the configuration and its
+table rows use the new queue.</p>
 <p>Select <strong>Save</strong> or <strong>Cancel</strong>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>

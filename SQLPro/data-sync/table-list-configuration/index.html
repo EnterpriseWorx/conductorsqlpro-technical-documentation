@@ -89,28 +89,27 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
     
 
     <h1 id="introduction">Introduction</h1>
-<p>A <strong>Table List</strong> defines which source tables belong together and which queue
-processes them.</p>
+<p>A <strong>Table List</strong> defines which source tables belong together. The processing
+queue is chosen later, on each <a href="../sync-configuration/">sync configuration</a>
+that uses the list. The same list can be shared by configurations on different
+queues.</p>
 <p>To get started, open <strong>SQLSync</strong> from the landing page, then select <strong>Data Sync
 Table List Configuration</strong>:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/database-mapping-list/open-page.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/database-mapping-list/open-page.png"></a></p>
 <h2 id="table-list-overview">Table List overview</h2>
-<p>Each table list has a name, an assigned queue, an active flag, a set of selected
-tables, and optional column subsets.</p>
-<!-- Screenshot: Table List list page with rows -->
-
+<p>Each table list has a name, an active flag, a set of selected tables, and
+optional column subsets. The list page shows <strong>Table List Name</strong>, <strong>Table
+Count</strong>, <strong>Active Configurations</strong> (how many active sync configurations use the
+list), and <strong>Active</strong>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/database-mapping-list/list.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/database-mapping-list/list.png"></a></p>
 <p>Use <strong>Add Table List</strong> to create a list, <strong>Refresh</strong> to reload, <strong>Edit</strong> to
 change an existing list, and <strong>Column Filtering</strong> to choose which columns each
 table syncs.</p>
 <h2 id="add-or-edit-a-table-list">Add or edit a table list</h2>
-<!-- Screenshot: Table List edit dialog showing name, queue, and transfer list -->
-
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/database-mapping-list/edit-dialog.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/database-mapping-list/edit-dialog.png"></a></p>
 <p>Fields:</p>
 <ul>
 <li><strong>Table List Name</strong> - required name for the list.</li>
-<li><strong>Queue</strong> - required processing queue.</li>
 <li><strong>Is Active</strong> - inactive lists are unavailable when creating sync
   configurations.</li>
 </ul>
@@ -123,8 +122,6 @@ table syncs.</p>
 </ol>
 <p>The transfer list shows <strong>Schema</strong>, <strong>Table</strong>, <strong>Has PK</strong>, <strong>Row Count</strong>, <strong>Size
 (MB)</strong>, and <strong>Destructive Load</strong>.</p>
-<!-- Screenshot: Transfer list with available and selected tables, including Has PK and Destructive Load -->
-
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/database-mapping-list/transfer-list.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/database-mapping-list/transfer-list.png"></a></p>
 <p>Views are not listed. Heap tables (no primary key) are included.</p>
 <h3 id="destructive-load">Destructive Load</h3>
@@ -174,8 +171,6 @@ rows were inserted, updated, or deleted since the last delta.</p>
 <li><strong>Export</strong> - copies the selected tables as <code>schema.table</code> (one per line) so
   you can reuse the list elsewhere.</li>
 </ul>
-<!-- Screenshot: Import dialog or import hint area -->
-
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/database-mapping-list/import-export.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/database-mapping-list/import-export.png"></a></p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>

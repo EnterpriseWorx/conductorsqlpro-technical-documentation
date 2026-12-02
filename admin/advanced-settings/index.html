@@ -93,8 +93,8 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 <p><strong>Advanced Settings</strong> controls system-wide options that affect how SQLPro
 processes SQL queues, sends mail, writes syslog output, and whether Data Sync is
 enabled.</p>
-<p>To open the page, select <strong>SQLPro</strong> on the landing page, then
-<strong>Administration &gt;&gt; Advanced Settings</strong>:</p>
+<p>To open the page, open <strong>SQLPro</strong>, <strong>SQLSync</strong>, or <strong>SQLSense</strong> from the landing
+page, then select <strong>Administration &gt;&gt; Advanced Settings</strong>:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/sqlpro/administration/advanced-settings/open-page.png" data-desc-position="bottom"><img alt="" src="../../img/sqlpro/administration/advanced-settings/open-page.png"></a></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -211,7 +211,7 @@ email settings are now under
 <tbody>
 <tr>
 <td><strong>Sync Feature Enabled</strong></td>
-<td>Enables or disables the Data Sync feature. When off, sync processors do not start and users lose the <strong>SyncUpdate</strong> permission</td>
+<td>Enables or disables the Data Sync feature. When off, sync processors do not start and users lose the <strong>SyncUpdate</strong> permission. Turning it on is rejected unless the license includes the <strong>Data Sync</strong> module</td>
 <td><code>Off</code></td>
 </tr>
 </tbody>
@@ -220,7 +220,9 @@ email settings are now under
 <p class="admonition-title">Warning</p>
 <p>Turning <strong>Sync Feature Enabled</strong> off stops sync processing and removes Data
 Sync access for users until it is turned back on and the service is
-restarted.</p>
+restarted. Turning it on while the license does not include the <strong>Data
+Sync</strong> module is rejected with: "You do not have the Sync Feature enabled
+in your SQLPro license."</p>
 </div>
 
   <br>

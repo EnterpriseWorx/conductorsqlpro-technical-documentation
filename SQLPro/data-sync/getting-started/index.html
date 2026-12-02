@@ -102,8 +102,10 @@ setting it up.</p>
   <strong><a href="../../../admin/license/">Administration &gt;&gt; License</a></strong></li>
 <li>your role includes the <strong>SyncUpdate</strong> permission</li>
 <li><strong>Sync Feature Enabled</strong> is turned on under
-  <strong><a href="../../../admin/advanced-settings/">SQLPro &gt;&gt; Administration &gt;&gt; Advanced Settings</a></strong>,
-  then restart the <strong>ConductorSQLPro</strong> service</li>
+  <strong><a href="../../../admin/advanced-settings/">Administration &gt;&gt; Advanced Settings</a></strong>
+  (SQLPro, SQLSync, or SQLSense). The license must include the <strong>Data
+  Sync</strong> module, or SQLPro rejects the change. Then restart the
+  <strong>ConductorSQLPro</strong> service</li>
 </ul>
 </div>
 <h2 id="prerequisites">Prerequisites</h2>
@@ -177,11 +179,13 @@ Managed Instance, and on-premises Microsoft SQL Server.</p>
 <li><strong><a href="../queue-configuration/">Queue Configuration</a></strong> - create or reuse a
    processing queue (a <strong>Default</strong> queue is provided).</li>
 <li><strong><a href="../table-list-configuration/">Table List Configuration</a></strong> - select the
-   tables to sync, set Destructive Load where needed, assign them to a queue,
-   and optionally limit which columns each table syncs.</li>
+   tables to sync, set Destructive Load where needed, and optionally limit which
+   columns each table syncs. A table list is not tied to a queue.</li>
 <li><strong><a href="../sync-configuration/">Sync Configuration</a></strong> - combine source, target,
-   schedule, table list, and databases into a sync job. A MySQL source accepts
-   only table lists whose tables are all Destructive Load.</li>
+   schedule, queue, table list, and databases into a sync job. A MySQL source
+   accepts only table lists whose tables are all Destructive Load. Source and
+   target database names are filled in when the instance default database is
+   available.</li>
 <li><strong><a href="../monitoring/">Monitoring</a></strong> - confirm tables move from pending to
    syncing, and use the <strong>Next Schedule Options</strong> and <strong>On Demand Options</strong>
    menus as needed.</li>
@@ -206,7 +210,9 @@ Managed Instance, and on-premises Microsoft SQL Server.</p>
 <p>Target tables also receive <code>C4SQL_CreateDate</code> and <code>C4SQL_LastUpdated</code> metadata
 columns. Those timestamps are stored in the source server's local time. An
 optional <code>C4SqlClientDatabaseName</code> column can store the source database name on
-each target row, however, this field is only editable directly in the DataSync.SyncGlobalSetting table under the "SyncClientDatabaseNameColumnEnabled" column and it should only be enable in advanced use cases.</p>
+each target row, however, this field is only editable directly in the
+DataSync.SyncGlobalSetting table under the "SyncClientDatabaseNameColumnEnabled"
+column and it should only be enable in advanced use cases.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Use <strong><a href="../queue-monitoring/">Queue Monitoring</a></strong> if a table stays pending

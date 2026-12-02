@@ -31,7 +31,9 @@
       var is_top_frame = false;
         
         var pageToc = [
-          {title: "Version 1.7.4.0 (02/10/2026)", url: "#_top", children: [
+          {title: "Version 1.7.5.0 (02/12/2026)", url: "#_top", children: [
+          ]},
+          {title: "Version 1.7.4.0 (02/10/2026)", url: "#version-1740-02102026", children: [
           ]},
           {title: "Version 1.7.3.0 (14/09/2026)", url: "#version-1730-14092026", children: [
           ]},
@@ -151,7 +153,28 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 
     
 
-    <h1 id="version-1740-02102026">Version 1.7.4.0 (02/10/2026)</h1>
+    <h1 id="version-1750-02122026">Version 1.7.5.0 (02/12/2026)</h1>
+<ul>
+<li>HUMMDB-1603 Sync: Assign the processing queue on Sync Configuration instead of
+  on the Table List. On upgrade, each existing configuration keeps the queue
+  that was on its table list (or the <strong>Default</strong> queue when that list had none)</li>
+<li>HUMMDB-1604 Sync: The schedule on an existing Sync Configuration can be
+  changed. The minutes-behind threshold follows the new schedule</li>
+<li>HUMMDB-1605 Sync: The queue on an existing Sync Configuration can be changed
+  after the configuration is deactivated and its related queues have drained.
+  Queued messages are not moved</li>
+<li>HUMMDB-1611 Sync: Source and target database names are pre-selected when the
+  instance's Database Name is in the database list</li>
+<li>HUMMDB-1610 Instances: <strong>Database Name</strong> is now a dropdown filled after a
+  successful <strong>Test Connection</strong></li>
+<li>HUMMDB-1614 Sync: Advanced Settings refuses to turn <strong>Sync Feature Enabled</strong>
+  on when the license does not include the Data Sync module</li>
+<li>HUMMDB-1616 SQLSync and SQLSense <strong>Administration</strong> now include <strong>Mail</strong>,
+  <strong>Scheduler</strong>, and <strong>Advanced Settings</strong> items in the menu</li>
+<li>HUMMDB-1597 Fixed: Server Activity Audit event notification emails failed
+  because a required library was not deployed</li>
+</ul>
+<h1 id="version-1740-02102026">Version 1.7.4.0 (02/10/2026)</h1>
 <ul>
 <li>HUMMDB-1578 Sync: Add Destructive Load so a table fully reloads on the resync
   schedule, including SQL Server heaps that have no primary key</li>
@@ -161,7 +184,8 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
   preserved</li>
 <li>HUMMDB-1584 Map MySQL TINYINT to SQL Server SMALLINT</li>
 <li>HUMMDB-1585 Map MySQL unsigned integers to a wider SQL Server type</li>
-<li>Fixed: Map MySQL collations to SQL Server collations when building target tables</li>
+<li>Fixed: Map MySQL collations to SQL Server collations when building target
+  tables</li>
 <li>Fixed: Map MySQL spatial types (geometry, point, and related types) to
   varbinary(max)</li>
 <li>Fixed: Align Fabric Parquet integer types for MySQL smallint and year</li>
@@ -173,8 +197,8 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 <li>HUMMDB-1589 Sync: Add on-demand "Resync Selected", "Partial Resync Selected",
   and "Disable Selected"</li>
 <li>HUMMDB-1590 Sync: Add an "Issues only" toggle on the Sync Monitoring summary</li>
-<li>Improvement: Add a "Behind" count on the summary and a "Behind" status filter on Sync
-  Monitoring details screen</li>
+<li>Improvement: Add a "Behind" count on the summary and a "Behind" status filter
+  on Sync Monitoring details screen</li>
 <li>HUMMDB-1591 Sync: Exclude Destructive Load tables from the behind calculation</li>
 <li>HUMMDB-1592 Sync: Move "Minutes behind threshold" from Global Configuration
   onto each schedule. An existing global value is copied to every schedule</li>
