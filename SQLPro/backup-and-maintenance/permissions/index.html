@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="author" content="EnterpriseWorx">
+    
+    <link rel="shortcut icon" href="../../../img/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Permissions - Conductor4SQL Technical Documentation</title>
+    <link href="../../../css/bootstrap-3.3.7.min.css" rel="stylesheet">
+    <link href="../../../css/font-awesome-4.7.0.css" rel="stylesheet">
+    <link href="../../../css/base.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/highlight.css">
+    <link href="../../../css/custom.css" rel="stylesheet">
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+    <![endif]-->
+
+    <script src="../../../js/jquery-3.2.1.min.js"></script>
+    <script src="../../../js/bootstrap-3.3.7.min.js"></script>
+    <script src="../../../js/highlight.pack.js"></script>
+    
+    <base target="_top">
+    <script>
+      var base_url = '../../..';
+      var is_top_frame = false;
+        
+        var pageToc = [
+          {title: "Permissions", url: "#_top", children: [
+              {title: "SQLPro role permissions", url: "#sqlpro-role-permissions" },
+              {title: "SQL Server permissions", url: "#sql-server-permissions" },
+          ]},
+        ];
+
+    </script>
+    <script src="../../../js/base.js"></script>
+      <script src="../../../js/custom.js"></script> 
+<link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
+
+<body>
+<script>
+if (is_top_frame) { $('body').addClass('wm-top-page'); }
+</script>
+
+
+
+<div class="container-fluid wm-page-content">
+  <a name="_top"></a>
+    
+
+    
+    
+      
+    
+
+  <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
+    
+    <div class="wm-article-nav pull-right">
+      <a href="../global-configuration/" class="btn btn-xs btn-default pull-right">
+        Next
+        <i class="fa fa-chevron-right" aria-hidden="true"></i>
+      </a>
+      <a href="../global-configuration/" class="btn btn-xs btn-link">
+        Global Configuration
+      </a>
+    </div>
+    
+    <div class="wm-article-nav">
+      <a href="../overview/" class="btn btn-xs btn-default pull-left">
+        <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        Previous</a><a href="../overview/" class="btn btn-xs btn-link">
+        Overview
+      </a>
+    </div>
+    
+  </div>
+
+    
+
+    <h1 id="permissions">Permissions</h1>
+<p>Backup &amp; Maintenance needs permissions in two places:</p>
+<ul>
+<li><strong>SQLPro role permissions</strong> - what a SQLPro user can view and change on the
+  Backup &amp; Maintenance pages.</li>
+<li><strong>SQL Server permissions</strong> - what the instance login and the SQL Server
+  service account need on each Microsoft SQL Server instance that SQLPro backs
+  up.</li>
+</ul>
+<h2 id="sqlpro-role-permissions">SQLPro role permissions</h2>
+<p>Assign these permissions to a custom role under
+<strong><a href="../../../admin/roles/">Administration &gt;&gt; Roles</a></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Minimum permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>View <strong>Global Configuration</strong>, the <strong>Database Configuration</strong> list, and <strong>Monitoring</strong></td>
+<td><strong>BackupAndMaintenanceView</strong></td>
+</tr>
+<tr>
+<td>Save <strong>Global Configuration</strong>, test Azure Blob Storage credentials</td>
+<td><strong>BackupAndMaintenanceUpdate</strong></td>
+</tr>
+<tr>
+<td>Edit a single database, <strong>Bulk Update</strong>, remove configurations for dropped databases, run <strong>Manual Operations</strong></td>
+<td><strong>BackupAndMaintenanceUpdate</strong></td>
+</tr>
+<tr>
+<td>View the <strong><a href="../backup-report/">Backup Report</a></strong> and <strong><a href="../maintenance-report/">Maintenance Report</a></strong></td>
+<td><strong>ReportView</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A role with only <strong>BackupAndMaintenanceView</strong> can review the configuration and
+monitoring but cannot change schedules, paths, or credentials, and cannot start
+a manual backup.</p>
+<h2 id="sql-server-permissions">SQL Server permissions</h2>
+<h3 id="instance-login-sysadmin">Instance login: sysadmin</h3>
+<p>The login SQLPro uses to connect to the instance must be a member of the
+<strong>sysadmin</strong> fixed server role. This is the login configured under
+<strong><a href="../../../admin/instances/">Administration &gt;&gt; Instances</a></strong>. For <strong>Windows
+Authentication</strong> it is the account running the <strong>ConductorSQLPro</strong> service.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Backup &amp; Maintenance does not support a reduced set of permissions. Do not
+remove <strong>sysadmin</strong> from the login after the first backup succeeds. SQLPro
+redeploys its backup engine when SQLPro is upgraded and reconfigures it
+when settings change, and both need <strong>sysadmin</strong>.</p>
+</div>
+<p>When a database on an instance is first set to use a SQLPro full backup or
+maintenance schedule, SQLPro deploys its backup engine to that instance. The
+engine is a database named <strong>SQLPro</strong>. SQLPro checks for missing or outdated
+engines every 15 minutes. When no database on the instance uses SQLPro backups
+or maintenance any more, SQLPro removes the engine.</p>
+<p>The engine performs the following actions, which together require <strong>sysadmin</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Why it needs elevated permissions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create the <strong>SQLPro</strong> database and set it to <code>TRUSTWORTHY ON</code> with Service Broker enabled</td>
+<td>Only members of <strong>sysadmin</strong> can set <code>TRUSTWORTHY</code></td>
+</tr>
+<tr>
+<td>Turn on <code>clr enabled</code> with <code>sp_configure</code> while a backup runs, then restore the previous value</td>
+<td>Requires <code>ALTER SETTINGS</code></td>
+</tr>
+<tr>
+<td>Load the SQLPro CLR assembly with <code>PERMISSION_SET = UNSAFE</code></td>
+<td>Requires <code>UNSAFE ASSEMBLY</code></td>
+</tr>
+<tr>
+<td>Run <code>BACKUP DATABASE</code> and <code>BACKUP LOG</code> for every configured database</td>
+<td>Requires backup permissions in every configured database</td>
+</tr>
+<tr>
+<td>Create and drop the Azure Blob Storage credential for backups to URL</td>
+<td>Requires <code>ALTER ANY CREDENTIAL</code></td>
+</tr>
+<tr>
+<td>Run <code>DBCC CHECKDB</code>, <code>ALTER INDEX ... REBUILD / REORGANIZE</code>, and <code>UPDATE STATISTICS</code> during maintenance</td>
+<td>Requires <strong>db_owner</strong> (or equivalent) in every configured database</td>
+</tr>
+<tr>
+<td>Create the fallback <strong>SQLPro Backup</strong>, <strong>SQLPro Maintenance</strong>, and <strong>SQLPro Rebuild Indexes</strong> SQL Server Agent jobs in <code>msdb</code></td>
+<td>Requires permission to create jobs and schedules in <code>msdb</code></td>
+</tr>
+<tr>
+<td>Read the instance default backup folder (<code>%DefaultBackupLocation%</code>) from the registry and backup history from <code>msdb</code></td>
+<td>Requires <code>xp_instance_regread</code> and read access to <code>msdb.dbo.backupset</code></td>
+</tr>
+</tbody>
+</table>
+<p>Scheduled and manual backups run inside the <strong>SQLPro</strong> database as its <code>dbo</code>
+user through a Service Broker queue. Because the database is trustworthy, the
+backups run with the server permissions of the <strong>SQLPro</strong> database owner. The
+owner is the login that created the database. If you change the owner, the new
+owner must also be a member of <strong>sysadmin</strong>, or backups and maintenance fail.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>SQLPro creates the SQL Server Agent jobs only as a fallback schedule. The
+ConductorSQLPro service starts the scheduled backups and maintenance. SQL
+Server Agent is not required, and SQLPro does not create the jobs on SQL
+Server Express.</p>
+</div>
+<h3 id="sql-server-service-account-backup-location-access">SQL Server service account: backup location access</h3>
+<p>SQL Server writes the backup files with the <strong>SQL Server Database Engine service
+account</strong>, not with the SQLPro login. Make sure that account can reach the
+backup location:</p>
+<ul>
+<li><strong>Local folder or network share (UNC path)</strong> - grant the Database Engine
+  service account <strong>Modify</strong> permission on the folder (and share permission for
+  a UNC path). SQLPro does not create folders. The folder in the backup path
+  must already exist. For a network share, run SQL Server under a domain account
+  or grant access to the server's computer account.</li>
+<li><strong>Azure Blob Storage</strong> - the SQL Server host needs outbound HTTPS (port 443)
+  access to <code>https://&lt;storage account&gt;.blob.core.windows.net</code>. Use a SAS token
+  with the permissions described in
+  <strong><a href="../global-configuration/#setup-azure-database-backups">Setup Azure Database Backups</a></strong>.</li>
+</ul>
+
+  <br>
+    
+
+    
+    
+      
+    
+
+  <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
+    
+    <div class="wm-article-nav pull-right">
+      <a href="../global-configuration/" class="btn btn-xs btn-default pull-right">
+        Next
+        <i class="fa fa-chevron-right" aria-hidden="true"></i>
+      </a>
+      <a href="../global-configuration/" class="btn btn-xs btn-link">
+        Global Configuration
+      </a>
+    </div>
+    
+    <div class="wm-article-nav">
+      <a href="../overview/" class="btn btn-xs btn-default pull-left">
+        <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        Previous</a><a href="../overview/" class="btn btn-xs btn-link">
+        Overview
+      </a>
+    </div>
+    
+  </div>
+
+    <br>
+</div>
+
+<footer class="container-fluid wm-page-content"><p>Copyright © 2026 EnterpriseWorx, maintained by the Conductor4SQL team.</p>
+  <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a> using <a href="https://github.com/gristlabs/mkdocs-windmill">Windmill</a> theme by Grist Labs.</p>
+</footer>
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>
