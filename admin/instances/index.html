@@ -33,6 +33,7 @@
         var pageToc = [
           {title: "Introduction", url: "#_top", children: [
               {title: "Instance Installation", url: "#instance-installation" },
+              {title: "Instance Comments", url: "#instance-comments" },
               {title: "Bulk Installation", url: "#bulk-installation" },
           ]},
         ];
@@ -144,6 +145,24 @@ Principal GUID</strong> and <strong>Service Principal Secret</strong>.</p>
 </div>
 <p>Newly added instances will appear in the instance list.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/sqlpro/administration/instances/installed-instance-list.png" data-desc-position="bottom"><img alt="" src="../../img/sqlpro/administration/instances/installed-instance-list.png"></a></p>
+<p>The <strong>Groups</strong> and <strong>Server Activity Audit</strong> columns are hidden by default. Use
+the <strong>Choose Columns</strong> selector above the list to show them.</p>
+<h2 id="instance-comments">Instance Comments</h2>
+<p>Use comments to record notes against an instance, for example a known issue,
+planned maintenance, or a decommission date.</p>
+<p>The instance list shows the <strong>Latest Comment</strong> (the most recently updated
+comment) and its <strong>Comment Updated Date</strong>.</p>
+<p>Select the <strong>Comments</strong> row action to open the <strong>Comments</strong> dialog for that
+instance. The dialog lists the instance's comments with their <strong>Created Date</strong>,
+<strong>Updated Date</strong>, <strong>Last Updated By</strong>, and <strong>Resolution Date</strong>, newest first.</p>
+<ul>
+<li>To add a comment, fill in <strong>Comment</strong> and an optional <strong>Resolution Date</strong>,
+  then select <strong>Save</strong>.</li>
+<li>To change a comment, select <strong>Edit</strong> on its row, update it, and select
+  <strong>Save</strong>. Select <strong>New Comment</strong> to go back to adding a comment.</li>
+<li>To remove a comment, select <strong>Delete</strong> on its row and confirm. Deleted
+  comments are no longer shown on the dialog or on the instance list.</li>
+</ul>
 <h2 id="bulk-installation">Bulk Installation</h2>
 <p>The bulk installation is ideal for installing multiple instances on one go using
 the export and import method like you would see on the screen shots below.</p>

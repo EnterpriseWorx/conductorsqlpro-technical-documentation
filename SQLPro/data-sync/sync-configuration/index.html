@@ -101,11 +101,11 @@ source and target databases, and whether it is active.</p>
 <p>Use <strong>Add Configuration</strong> to create a configuration and <strong>Refresh</strong> to reload
 the list.</p>
 <h2 id="create-a-sync-configuration">Create a sync configuration</h2>
-<p>Hosts, databases, table list, and naming formats are set when you create the
-configuration and stay read-only afterwards. Name, active flag, schedule, and
-queue can still be changed. See
-<a href="#edit-a-sync-configuration">Edit a sync configuration</a> for the queue-change
-rules.</p>
+<p>Hosts, databases, and table list are set when you create the configuration and
+stay read-only afterwards. Name, active flag, schedule, queue, and naming
+formats can still be changed. See
+<a href="#edit-a-sync-configuration">Edit a sync configuration</a> for the queue and naming
+format rules.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/sync-configuration-list/create-dialog.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/sync-configuration-list/create-dialog.png"></a></p>
 <p>Fields:</p>
 <ul>
@@ -176,9 +176,9 @@ easy to see where the data came from by looking at the schema name alone.</p>
 <p>Select <strong>Save</strong> to create the configuration, or <strong>Cancel</strong> to discard it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>After creation you cannot change hosts, databases, table list, or naming
-formats. Create a new configuration if those need to change. Schedule and
-queue can still be changed. See below for the queue rules.</p>
+<p>After creation you cannot change hosts, databases, or table list. Create a
+new configuration if those need to change. Schedule, queue, and naming
+formats can still be changed. See below for the rules.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -194,9 +194,11 @@ into an error state.</p>
 <li><strong>Schedule</strong> - any active schedule. The minutes-behind threshold follows the
   schedule you select. This can be changed while the configuration is active.</li>
 <li><strong>Queue</strong> - any active queue, subject to the rules below.</li>
+<li><strong>Target Schema Name Format</strong> and <strong>Target Table Name Format</strong> - subject to
+  the rules below.</li>
 </ul>
-<p>Hosts, databases, table list, and naming formats are shown read-only so you can
-confirm the configuration. <strong>Preview</strong> still lists the resolved target names.</p>
+<p>Hosts, databases, and table list are shown read-only so you can confirm the
+configuration. <strong>Preview</strong> lists the resolved target names.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlsync/sync/sync-configuration-list/edit-name-dialog.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlsync/sync/sync-configuration-list/edit-name-dialog.png"></a></p>
 <h3 id="change-the-queue">Change the queue</h3>
 <p>Changing the queue does not move messages that are already queued. SQLPro allows
@@ -213,6 +215,20 @@ the change only when all of the following are true:</p>
 </ol>
 <p>The new queue must be active. After a successful save, the configuration and its
 table rows use the new queue.</p>
+<h3 id="change-the-naming-formats">Change the naming formats</h3>
+<p>You can change <strong>Target Schema Name Format</strong> and <strong>Target Table Name Format</strong>
+only when every table on the configuration is in status <strong>N</strong> (sync disabled) or
+<strong>R</strong> (pending resync). The configuration does not have to be inactive.
+Otherwise SQLPro rejects the save with <em>Cannot change target name formats while
+tables are syncing or have work in progress</em>.</p>
+<p>After a successful save, the target schema and table names of every table on the
+configuration are recalculated from the new formats. Use <strong>Preview</strong> to check
+them before you save.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Existing target tables under the old names are not renamed or dropped.
+Remove them on the target yourself if they are no longer needed.</p>
+</div>
 <p>Select <strong>Save</strong> or <strong>Cancel</strong>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>

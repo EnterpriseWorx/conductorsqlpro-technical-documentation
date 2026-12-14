@@ -115,7 +115,10 @@ click on the <strong>Edit Live Alerts</strong> button in the context menu.</p>
   dropped databases within the last 24 hours.</li>
 <li><strong>Replication Issues</strong> - reports on <strong>SQL Server Replication</strong> typical issues
   allowing it to be easily monitored.</li>
-<li><strong>Long Running Queries</strong> - flags queries that take more than 2 minutes to run.</li>
+<li><strong>Long Running Queries</strong> - flags queries that take more than 2 minutes to run.
+  The details include the request <strong>Status</strong> and <strong>Command</strong>.</li>
+<li><strong>Overrunning Jobs</strong> - flags <strong>SQL Server Agent</strong> jobs that are running much
+  longer than usual. Microsoft SQL Server only. See details below.</li>
 <li><strong>Lead Blockers</strong> - reports blocking chains where a session has been waiting
   for at least 10 seconds. See details below.</li>
 <li><strong>No Server Activity Auditing in 24 hours</strong> - flags servers that have had
@@ -138,6 +141,40 @@ click on the <strong>Edit Live Alerts</strong> button in the context menu.</p>
 <strong>HostName</strong>, <strong>DatabaseName</strong>, and a short <strong>SQLText</strong> preview. Rows are
 ordered so lead blockers appear first, then by how many sessions they block and
 wait time.</p>
+<h3 id="overrunning-jobs-details">Overrunning Jobs details</h3>
+<p>A running SQL Server Agent job is reported when its current runtime is longer
+than its median successful runtime multiplied by a threshold. The median is
+calculated from the job's recent successful runs in msdb; failed and canceled
+runs are not included. Jobs with no successful history are not reported.</p>
+<p>The alert has three thresholds that you can change on the
+<a href="../edit/">Edit Live Alerts</a> screen:</p>
+<table>
+<thead>
+<tr>
+<th>Threshold</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Job has run for more than <em>x</em> minutes</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Median uses the last <em>x</em> successful job runs</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Current runtime exceeds median times <em>x</em></td>
+<td>1.5</td>
+</tr>
+</tbody>
+</table>
+<p>The detail grid shows <strong>JobName</strong>, <strong>JobId</strong>, <strong>StartTime</strong>, <strong>CurrentRuntime</strong>,
+<strong>MedianRuntime</strong>, <strong>Threshold</strong>, and <strong>SampleCount</strong> (the number of successful
+runs used for the median).</p>
+<p>The <strong><a href="../../reports/job-timeline/">Job Timeline</a></strong> report uses the same
+thresholds to mark overrunning runs.</p>
 <h2 id="alert-history">Alert History</h2>
 <p>The alerts also have history for any past alerts that were fired. To view the
 alert history click on the <strong>show history</strong> icon (also top right of the alert

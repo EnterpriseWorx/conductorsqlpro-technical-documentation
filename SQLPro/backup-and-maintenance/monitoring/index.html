@@ -97,9 +97,25 @@ have the option to narrow it down with groups as well.</p>
 <li>Out of Window - outside the backup window.</li>
 <li>Failed - the service didn't run or was interrupted.</li>
 </ul>
+<p>The dashboard also shows:</p>
+<ul>
+<li><strong>Instance Comms</strong> - <strong>No Comms</strong> lists instances with backup and maintenance
+  installed that SQLPro cannot currently reach, with the last comms time and
+  error.</li>
+<li><strong>Orphaned Databases</strong> - <strong>Database Dropped</strong> lists databases that still have
+  a backup or maintenance schedule configured but were dropped from their
+  instance. See
+  <a href="../database-configuration/#dropped-databases">Dropped databases</a> to remove
+  them.</li>
+</ul>
+<p>When an instance cannot be reached, SQLPro records <strong>No Comms</strong> in the backup
+and maintenance history for each of its databases. These count as failures on
+the <a href="../backup-report/">Backup Report</a> and
+<a href="../maintenance-report/">Maintenance Report</a>.</p>
 <p>You do not have to be logged on to view the backup and monitoring report, the
 report will be sent to the <strong>Default Email To List</strong> in
-<strong><a href="../../../admin/mail/">email</a></strong> every morning.</p>
+<strong><a href="../../../admin/mail/">email</a></strong> every morning. The email includes the instances
+with no comms and the orphaned databases.</p>
 
   <br>
     

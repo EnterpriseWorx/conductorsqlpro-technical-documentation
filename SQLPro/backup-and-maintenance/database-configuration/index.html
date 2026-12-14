@@ -33,6 +33,7 @@
         var pageToc = [
           {title: "Introduction", url: "#_top", children: [
               {title: "Manual Operations", url: "#manual-operations" },
+              {title: "Dropped databases", url: "#dropped-databases" },
               {title: "Bulk Update", url: "#bulk-update" },
           ]},
         ];
@@ -105,10 +106,21 @@ immediately (outside the configured schedule window):</p>
 <li><strong>Execute Manual Backup</strong></li>
 <li><strong>Execute Manual Maintenance</strong></li>
 <li><strong>Execute Manual Index Rebuild</strong></li>
+<li><strong>Remove Orphaned Configuration</strong> - see
+  <a href="#dropped-databases">Dropped databases</a></li>
 </ul>
 <p>SQLPro asks you to confirm before the job starts, for example: <em>Are you sure you
 want to execute manual backup for 3 selected database(s)?</em> After you accept, a
 notification confirms that the operation was initiated.</p>
+<h2 id="dropped-databases">Dropped databases</h2>
+<p>When a configured database is dropped from its instance, SQLPro keeps its
+configuration and shows <strong>Database Dropped</strong> as true for that row. These
+orphaned configurations are also listed on the <a href="../monitoring/">Monitoring</a>
+dashboard and in the daily report email so they are not missed.</p>
+<p>To clean them up, select the rows and choose <strong>Manual Operations &gt;&gt; Remove
+Orphaned Configuration</strong>. Only selected rows that are flagged as dropped are
+removed. SQLPro asks you to confirm, for example: <em>Are you sure you want to
+remove 2 orphaned configuration(s) for dropped databases?</em></p>
 <h2 id="bulk-update">Bulk Update</h2>
 <p>Here you first select all the databases you wish to configure on the right and
 click the 'Bulk Update' button on the top right of the table.</p>

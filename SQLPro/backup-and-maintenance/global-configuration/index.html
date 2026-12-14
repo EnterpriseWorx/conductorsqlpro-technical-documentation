@@ -106,11 +106,32 @@ the window time frame saving you valuable space.</p>
 be backed up rather than the whole database allowing you to save much-needed
 space.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlpro/backup-and-maintenance/global-configuration/global-config-backup-path.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlpro/backup-and-maintenance/global-configuration/global-config-backup-path.png"></a></p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>%DefaultBackupLocation% - this is a placeholder for the SQL Server's backup path that you
-are making use of. You have the option of setting a custom backup path for your global config.</p>
-</div>
+<p>Select the info button next to <strong>Default Full Backup Path</strong> or <strong>Default Log
+Backup Path</strong> to see the variables you can use in a backup path. They are
+replaced with their actual values when a backup runs:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Replaced with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%DefaultBackupLocation%</code></td>
+<td>The SQL Server instance's default backup directory, as set in SQL Server</td>
+</tr>
+<tr>
+<td><code>%ServerName%</code></td>
+<td>The SQL Server name (<code>@@SERVERNAME</code>), e.g. <code>MYSERVER\INSTANCE</code></td>
+</tr>
+</tbody>
+</table>
+<p>For example: <code>%DefaultBackupLocation%\%ServerName%</code>. You have the option of
+setting a custom backup path for your global config.</p>
+<p>Select <strong>Save Settings</strong> to save your changes. The button is enabled once you
+have changed a setting. If you leave the page with unsaved changes, SQLPro asks
+you to confirm before discarding them.</p>
 <p>SQLPro allows one to make use of Azure blob storage and backup to the cloud with
 an estimated limit on backing up 100GB databases.</p>
 <h2 id="setup-azure-database-backups">Setup Azure Database Backups</h2>
@@ -140,8 +161,9 @@ SQLPro:</p>
 <h3 id="shared-access-token">Shared Access Token</h3>
 <p>To create a <strong>shared access token</strong> open the new container that you've created
 and select the <strong>Shared access tokens</strong></p>
-<p>Under <strong>Permissions</strong> select <strong>Read</strong> and <strong>Write</strong>. Also be sure to select a
-reasonable <strong>Expiry</strong> date for the SAS token.</p>
+<p>Under <strong>Permissions</strong> select at least <strong>Read</strong>, <strong>Add</strong>, <strong>Create</strong>, <strong>Write</strong>,
+<strong>Delete</strong> and <strong>List</strong>. Allow HTTPS only, and be sure to select a reasonable
+<strong>Expiry</strong> date for the SAS token. Backups fail once the token expires.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlpro/backup-and-maintenance/global-configuration/azure-sp-token.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlpro/backup-and-maintenance/global-configuration/azure-sp-token.png"></a></p>
 <p>Once you click on <strong>Generate SAS token and URL</strong> copy down the <strong>Blob SAS
 token</strong> as you'll need it to set up the cloud backups for SQLPro.</p>
@@ -183,6 +205,13 @@ token</strong> as you'll need it to set up the cloud backups for SQLPro.</p>
 </tr>
 </tbody>
 </table>
+<p>Paste only the token, without the leading <code>?</code>. It should start with <code>sp=</code>, for
+example <code>sp=racwdl&amp;st=...&amp;se=...&amp;spr=https&amp;sv=...&amp;sr=c&amp;sig=...</code>. Do not enter a
+storage account key or connection string. Select the info button next to <strong>Azure
+Blob Storage Credentials</strong> for a summary of these requirements, and use the eye
+icon in the field to show or hide the token.</p>
+<p>Select <strong>Test Connection</strong> next to the credentials to check them. SQLPro uploads
+and deletes a small test file using the <strong>Default Full Backup Path</strong>.</p>
 <p>See example below</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../img/sqlpro/backup-and-maintenance/global-configuration/cloud-setup.png" data-desc-position="bottom"><img alt="" src="../../../img/sqlpro/backup-and-maintenance/global-configuration/cloud-setup.png"></a></p>
 <div class="admonition note">

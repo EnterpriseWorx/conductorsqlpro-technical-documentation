@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head>
+  
+  
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="author" content="EnterpriseWorx">
+    
+    <link rel="shortcut icon" href="../../../img/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Job Timeline - Conductor4SQL Technical Documentation</title>
+    <link href="../../../css/bootstrap-3.3.7.min.css" rel="stylesheet">
+    <link href="../../../css/font-awesome-4.7.0.css" rel="stylesheet">
+    <link href="../../../css/base.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/highlight.css">
+    <link href="../../../css/custom.css" rel="stylesheet">
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+    <![endif]-->
+
+    <script src="../../../js/jquery-3.2.1.min.js"></script>
+    <script src="../../../js/bootstrap-3.3.7.min.js"></script>
+    <script src="../../../js/highlight.pack.js"></script>
+    
+    <base target="_top">
+    <script>
+      var base_url = '../../..';
+      var is_top_frame = false;
+        
+        var pageToc = [
+          {title: "Job Timeline", url: "#_top", children: [
+              {title: "Filters", url: "#filters" },
+              {title: "Reading the timeline", url: "#reading-the-timeline" },
+          ]},
+        ];
+
+    </script>
+    <script src="../../../js/base.js"></script>
+      <script src="../../../js/custom.js"></script> 
+<link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
+
+<body>
+<script>
+if (is_top_frame) { $('body').addClass('wm-top-page'); }
+</script>
+
+
+
+<div class="container-fluid wm-page-content">
+  <a name="_top"></a>
+    
+
+    
+    
+      
+    
+
+  <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
+    
+    <div class="wm-article-nav pull-right">
+      <a href="../../sku-request/overview/" class="btn btn-xs btn-default pull-right">
+        Next
+        <i class="fa fa-chevron-right" aria-hidden="true"></i>
+      </a>
+      <a href="../../sku-request/overview/" class="btn btn-xs btn-link">
+        Overview
+      </a>
+    </div>
+    
+    <div class="wm-article-nav">
+      <a href="../health-report/" class="btn btn-xs btn-default pull-left">
+        <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        Previous</a><a href="../health-report/" class="btn btn-xs btn-link">
+        Health Report
+      </a>
+    </div>
+    
+  </div>
+
+    
+
+    <h1 id="job-timeline">Job Timeline</h1>
+<p>The <strong>Job Timeline</strong> report shows when SQL Server Agent jobs ran on an instance
+over a day. Each run is drawn as a bar from its start to its end time, so you
+can spot overlapping jobs, failures, and jobs that ran longer than usual.</p>
+<p>To get started select the reports Icon and choose <strong>Job Timeline</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Job Timeline is available when your role includes <strong>ReportView</strong>. It
+lists active Microsoft SQL Server instances only.</p>
+</div>
+<h2 id="filters">Filters</h2>
+<ul>
+<li><strong>Instance</strong> - the instance whose job runs to show. Select an instance to load
+  its runs.</li>
+<li><strong>Ignore successful runs under (minutes)</strong> - hides successful runs shorter
+  than this duration. Failed, retried, and canceled runs are always shown.</li>
+<li><strong>Jobs</strong> - limit the timeline to one or more jobs. Leave empty for all jobs.</li>
+<li><strong>Categories</strong> - limit the timeline to one or more job categories. Leave empty
+  for all categories.</li>
+<li><strong>Failed, retried or canceled only</strong> - show only runs that did not succeed
+  first time.</li>
+<li><strong>Overrunning only</strong> - show only runs that were overrunning.</li>
+</ul>
+<p>Use the <strong>Previous</strong> and <strong>Next</strong> arrows to move between days, and <strong>Today</strong> to
+return to the current day.</p>
+<h2 id="reading-the-timeline">Reading the timeline</h2>
+<p>Run bars are colored by outcome:</p>
+<ul>
+<li><strong>Succeeded</strong></li>
+<li><strong>Failed</strong></li>
+<li><strong>Retry or canceled</strong></li>
+<li><strong>Overrunning</strong> - the run took longer than the overrun threshold for that job</li>
+</ul>
+<p>A marker on each job shows its <strong>Median duration</strong>.</p>
+<p>Hover over a run to see its <strong>Status</strong>, <strong>Category</strong>, <strong>Start</strong>, <strong>End</strong>,
+<strong>Duration</strong>, <strong>Median</strong> (and how many successful runs it is based on),
+<strong>Overruns after</strong>, <strong>Retries</strong>, and the job <strong>Message</strong>.</p>
+<p>Overrunning runs are detected with the thresholds of the <strong>Overrunning Jobs</strong>
+live alert, so the timeline flags the same runs the alert would. See
+<a href="../../live-alerts/live-report/#overrunning-jobs-details">Overrunning Jobs details</a>
+to change the thresholds.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Times are in the instance's server time. Runs are read live from <strong>msdb</strong>,
+so a job that is still running appears once it finishes, and only history
+that msdb still holds can be shown.</p>
+</div>
+
+  <br>
+    
+
+    
+    
+      
+    
+
+  <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
+    
+    <div class="wm-article-nav pull-right">
+      <a href="../../sku-request/overview/" class="btn btn-xs btn-default pull-right">
+        Next
+        <i class="fa fa-chevron-right" aria-hidden="true"></i>
+      </a>
+      <a href="../../sku-request/overview/" class="btn btn-xs btn-link">
+        Overview
+      </a>
+    </div>
+    
+    <div class="wm-article-nav">
+      <a href="../health-report/" class="btn btn-xs btn-default pull-left">
+        <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        Previous</a><a href="../health-report/" class="btn btn-xs btn-link">
+        Health Report
+      </a>
+    </div>
+    
+  </div>
+
+    <br>
+</div>
+
+<footer class="container-fluid wm-page-content"><p>Copyright © 2026 EnterpriseWorx, maintained by the Conductor4SQL team.</p>
+  <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a> using <a href="https://github.com/gristlabs/mkdocs-windmill">Windmill</a> theme by Grist Labs.</p>
+</footer>
+
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+</script></body></html>

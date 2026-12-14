@@ -31,7 +31,9 @@
       var is_top_frame = false;
         
         var pageToc = [
-          {title: "Version 1.7.5.0 (02/12/2026)", url: "#_top", children: [
+          {title: "Version 1.7.6.0 (11/12/2026)", url: "#_top", children: [
+          ]},
+          {title: "Version 1.7.5.0 (02/12/2026)", url: "#version-1750-02122026", children: [
           ]},
           {title: "Version 1.7.4.0 (02/10/2026)", url: "#version-1740-02102026", children: [
           ]},
@@ -153,7 +155,54 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 
     
 
-    <h1 id="version-1750-02122026">Version 1.7.5.0 (02/12/2026)</h1>
+    <h1 id="version-1760-11122026">Version 1.7.6.0 (11/12/2026)</h1>
+<ul>
+<li>HUMMDB-1620 Live Alert: Add an <strong>Overrunning Jobs</strong> alert that flags SQL Agent
+  jobs running longer than a multiple of their median successful run time.
+  Thresholds: minimum runtime in minutes (default 20), number of successful runs
+  used for the median (default 50), and the multiplier (default 1.5)</li>
+<li>HUMMDB-1263 Live Alert: Add <strong>Status</strong> and <strong>Command</strong> columns to Long Running
+  Queries</li>
+<li>HUMMDB-673 Reports: Add a <strong>Job Timeline</strong> report that shows SQL Agent job runs for one
+  instance and day, read live from msdb. Failed, retried, canceled, and
+  overrunning runs are highlighted, with a median duration marker per job</li>
+<li>HUMMDB-1622 Queries: Add a <strong>Saved Queries</strong> menu entry</li>
+<li>HUMMDB-1121 Queries: Add an <strong>Only If Results</strong> option to query schedules so
+  results are emailed only when rows are returned</li>
+<li>HUMMDB-1619 Fixed: Sending a test email for a scheduled query was affected by
+  other queries on the same schedule</li>
+<li>Fixed: Test email for a scheduled query failed for result tables without data</li>
+<li>Instances: Add instance comments. The instance list shows the <strong>Latest
+  Comment</strong> and <strong>Comment Updated Date</strong>, and the <strong>Comments</strong> row action opens
+  a dialog to add, edit, and delete comments with an optional resolution date.
+  The <strong>Groups</strong> and <strong>Server Activity Audit</strong> columns are now hidden by default</li>
+<li>Backup &amp; Maintenance: Flag configured databases that were dropped from their
+  instance with a <strong>Database Dropped</strong> column. Remove them with the new <strong>Remove
+  Orphaned Configuration</strong> manual operation. Orphaned configurations are shown
+  on the Monitoring dashboard and in the daily report email</li>
+<li>Backup &amp; Maintenance: Record <strong>No Comms</strong> in backup and maintenance history
+  when an instance cannot be reached. The Backup and Maintenance reports show a
+  <strong>DB No Comms</strong> KPI and count No Comms as a failure. Monitoring and the daily
+  report email list instances with no comms</li>
+<li>HUMMDB-1624 Backup &amp; Maintenance: Add a <strong>Save Settings</strong> button and unsaved
+  changes warning to Global Configuration. Add info buttons that list the backup
+  path variables, and credentials help, a show/hide toggle, and an inline <strong>Test
+  Connection</strong> for Azure Blob Storage</li>
+<li>HUMMDB-1625 Administration: Add a save button and unsaved changes warning to
+  the Mail screen</li>
+<li>Improvement: Add a Save button and unsaved changes warning to Report
+  Configuration, and an unsaved changes warning to the Live Alert edit dialog</li>
+<li>HUMMDB-1621 Sync: Allow editing <strong>Target Schema Name Format</strong> and <strong>Target
+  Table Name Format</strong> when no tables on the configuration are syncing</li>
+<li>Fixed: Sync: Two popups were shown when changing a Sync Configuration field
+  that cannot be changed</li>
+<li>HUMMDB-1192 SQLSense: Bulk verify on Verify Data Classification shows a
+  preview of all columns that will be assigned before you confirm</li>
+<li>Fixed: Buttons on Verify Data Classification were unclickable after closing a
+  dialog</li>
+<li>Fixed: Null column error when querying database information from instances</li>
+</ul>
+<h1 id="version-1750-02122026">Version 1.7.5.0 (02/12/2026)</h1>
 <ul>
 <li>HUMMDB-1603 Sync: Assign the processing queue on Sync Configuration instead of
   on the Table List. On upgrade, each existing configuration keeps the queue
