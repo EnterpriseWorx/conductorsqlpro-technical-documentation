@@ -172,18 +172,20 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 <li>HUMMDB-1619 Fixed: Sending a test email for a scheduled query was affected by
   other queries on the same schedule</li>
 <li>Fixed: Test email for a scheduled query failed for result tables without data</li>
-<li>Instances: Add instance comments. The instance list shows the <strong>Latest
-  Comment</strong> and <strong>Comment Updated Date</strong>, and the <strong>Comments</strong> row action opens
-  a dialog to add, edit, and delete comments with an optional resolution date.
+<li>HUMMDB-1518 Instances: Add instance comments. The instance list shows the
+  <strong>Latest Comment</strong> and <strong>Comment Updated Date</strong>, and the <strong>Comments</strong> row
+  action opens a dialog to add, edit, and delete comments with an optional
+  resolution date.
   The <strong>Groups</strong> and <strong>Server Activity Audit</strong> columns are now hidden by default</li>
-<li>Backup &amp; Maintenance: Flag configured databases that were dropped from their
-  instance with a <strong>Database Dropped</strong> column. Remove them with the new <strong>Remove
-  Orphaned Configuration</strong> manual operation. Orphaned configurations are shown
-  on the Monitoring dashboard and in the daily report email</li>
-<li>Backup &amp; Maintenance: Record <strong>No Comms</strong> in backup and maintenance history
-  when an instance cannot be reached. The Backup and Maintenance reports show a
-  <strong>DB No Comms</strong> KPI and count No Comms as a failure. Monitoring and the daily
-  report email list instances with no comms</li>
+<li>HUMMDB-1250 Backup &amp; Maintenance: Flag configured databases that were dropped
+  from their instance with a <strong>Database Dropped</strong> column. Remove them with the
+  new <strong>Remove Orphaned Configuration</strong> manual operation. Orphaned
+  configurations are shown on the Monitoring dashboard and in the daily report
+  email</li>
+<li>HUMMDB-269 Backup &amp; Maintenance: Record <strong>No Comms</strong> in backup and maintenance
+  history when an instance cannot be reached. The Backup and Maintenance reports
+  show a <strong>DB No Comms</strong> KPI and count No Comms as a failure. Monitoring and the
+  daily report email list instances with no comms</li>
 <li>HUMMDB-1624 Backup &amp; Maintenance: Add a <strong>Save Settings</strong> button and unsaved
   changes warning to Global Configuration. Add info buttons that list the backup
   path variables, and credentials help, a show/hide toggle, and an inline <strong>Test
